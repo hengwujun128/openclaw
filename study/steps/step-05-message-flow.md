@@ -13,7 +13,7 @@
 
 ### 方式 A：不配任何 Channel，用 CLI 模拟“消息→回复”
 
-用 CLI 直接发给 agent：\n
+用 CLI 直接发给 agent：
 
 ```bash
 pnpm openclaw agent --message "帮我总结一下 OpenClaw 的数据流" --thinking low
@@ -23,15 +23,20 @@ pnpm openclaw agent --message "帮我总结一下 OpenClaw 的数据流" --think
 
 ### 方式 B：配一个真实 Channel 或 Control UI（更贴近真实消息入站）
 
-- Control UI：`openclaw dashboard`（由 Gateway 提供 UI 入口）\n- 或 Telegram/Discord 等：配好 bot/token 后，从平台发一条消息\n
-  > 如果你还没跑通 Gateway，请先完成 `step-03-gateway.md`。
+- Control UI：`openclaw dashboard`（由 Gateway 提供 UI 入口）
+- 或 Telegram/Discord 等：配好 bot/token 后，从平台发一条消息
+
+> 如果你还没跑通 Gateway，请先完成 `step-03-gateway.md`。
 
 ## 断点建议（最重要的 3 个）
 
-1. `src/auto-reply/dispatch.ts`：`dispatchInboundMessage`（统一入站派发入口）\n2. `src/routing/resolve-route.ts`：路由解析（决定 agentId/sessionKey/account）\n3. `src/auto-reply/reply/dispatch-from-config.ts`：按配置派发回复（选 agent/session 并进入拿回复的逻辑）\n
-   如果你做了方式 B（真实 Channel），还建议加一个断点：\n
+1. `src/auto-reply/dispatch.ts`：`dispatchInboundMessage`（统一入站派发入口）
+2. `src/routing/resolve-route.ts`：路由解析（决定 agentId/sessionKey/account）
+3. `src/auto-reply/reply/dispatch-from-config.ts`：按配置派发回复（选 agent/session 并进入拿回复的逻辑）
 
-- 你选择的 Channel 的 message handler（它在调用 `dispatchInboundMessage` 之前会组好 ctx）\n
+如果你做了方式 B（真实 Channel），还建议加一个断点：
+
+- 你选择的 Channel 的 message handler（在 `extensions/<channel>/src/**`，它在调用 `dispatchInboundMessage` 之前会组好 ctx）
 
 ## 你要搞清楚的“最小链路图”（80/20）
 
@@ -52,4 +57,6 @@ sequenceDiagram
 
 ## 延伸阅读
 
-- 高层时序与更完整代码路径：`study/04-message-flow.md`\n- Router/sessionKey 概念：`study/02-what-is-openclaw.md`\n- Channel 深入：`study/06-channel-deep-dive.md`\n
+- 高层时序与更完整代码路径：`study/04-message-flow.md`
+- Router/sessionKey 概念：`study/02-what-is-openclaw.md`
+- Channel 深入：`study/06-channel-deep-dive.md`

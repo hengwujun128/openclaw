@@ -42,8 +42,9 @@ flowchart LR
 - **入站**：Recv → Ctx → Dispatch（`src/auto-reply/dispatch.ts` 的 `dispatchInboundMessage`）。
 - **出站**：Agent 通过传入的 **dispatcher** 把最终回复交给 Channel 的 Send 实现，由 Channel 调平台 API 发送。
 
-## Telegram（src/telegram/）
+## Telegram（`extensions/telegram/src/`）
 
+- **根目录**：`extensions/telegram/`（随包 bundled 插件，不是可选第三方包）。
 - **Bot 与更新**：`bot.ts`、`bot-handlers.ts`、`bot-updates.ts` 等负责创建 grammY bot、拉取/处理 updates（长轮询或 webhook）。
 - **消息上下文**：`bot-message-context.ts` 及同目录 `bot-message-context.*.ts` 把 Telegram 的 message 转成内部 session、sessionKey、channel 等，供路由和 Agent 使用。
 - **派发**：在 bot handler 里组好 context 后调用 **dispatchInboundMessage**（或带 typing 的 `dispatchInboundMessageWithBufferedDispatcher`），入口在 `bot-message-dispatch.ts` 等。
@@ -52,8 +53,9 @@ flowchart LR
 
 官方文档：[Telegram](https://docs.openclaw.ai/channels/telegram)。
 
-## Discord（src/discord/）
+## Discord（`extensions/discord/src/`）
 
+- **根目录**：`extensions/discord/`。
 - **连接与事件**：`monitor.ts`、`monitor.gateway.ts` 连接 Discord Gateway，接收 MESSAGE_CREATE 等事件。
 - **消息处理**：`monitor/message-handler.process.ts` 等把 Discord 消息转成内部 context，调用 **dispatchInboundMessage**。
 - **发送**：`send.ts`、`send.messages.ts`、`send.guild.ts`、`send.outbound.ts` 等负责发到 DM、频道、thread，以及 components、reactions 等。
@@ -61,12 +63,12 @@ flowchart LR
 
 官方文档：[Discord](https://docs.openclaw.ai/channels/discord)。
 
-## 其他内置 Channel 与扩展
+## 其他随包 Channel 与第三方扩展
 
-- **Slack**：`src/slack/`，入口与派发在 `monitor/message-handler/dispatch.ts`。
-- **WhatsApp**：`src/web/` 下 Baileys 相关 + auto-reply/monitor；配对多为 QR。
-- **Signal、iMessage**：`src/signal/`、`src/imessage/`。
-- **扩展 Channel**：在 `extensions/` 下（如 `extensions/matrix`、`extensions/msteams`），通过 plugin 机制加载，实现与内置 Channel 类似的「入站 → dispatchInboundMessage → 出站」模式。
+- **Slack**：`extensions/slack/src/`，入口与派发在 `monitor/message-handler/dispatch.ts`。
+- **WhatsApp**：`extensions/whatsapp/src/`（Baileys、`auto-reply/monitor` 等）；配对多为 QR。
+- **Signal、iMessage**：`extensions/signal/`、`extensions/imessage/`。
+- **仅第三方或额外频道**：如 `extensions/matrix`、`extensions/msteams` 等，同样通过 plugin 机制加载，模式仍是「入站 → dispatchInboundMessage → 出站」。
 
 ## 路由与 Session 键
 
@@ -82,7 +84,7 @@ Channel 在构造 MsgContext 时会带上：
 ## 学习与调试建议
 
 1. **读一条真实消息路径**：在 Telegram 或 Discord 发一条，在 `dispatchInboundMessage` 或对应 Channel 的 handler 里打断点，看 `ctx` 和 `sessionKey` 如何生成。
-2. **读发送路径**：在 Channel 的 send 实现（如 `telegram/send.ts`、`discord/send.messages.ts`）打断点，看回复如何从 dispatcher 写到平台 API。
+2. **读发送路径**：在 Channel 的 send 实现（如 `extensions/telegram/src/send.ts`、`extensions/discord/src/send.messages.ts`）打断点，看回复如何从 dispatcher 写到平台 API。
 3. **对照文档**：各 Channel 的配置、DM 策略、配对方式见 `docs/channels/` 下对应文档。
 
 ## 延伸阅读

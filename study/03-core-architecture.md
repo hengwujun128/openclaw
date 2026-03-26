@@ -46,17 +46,17 @@ flowchart TB
 
 ## 核心模块与代码路径
 
-| 模块           | 职责                                                       | 主要代码路径                                                                                                                        |
-| -------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| **CLI 入口**   | 解析参数、调用子命令                                       | `src/entry.ts`，`src/cli/program.ts`                                                                                                |
-| **Gateway**    | 常驻进程、WebSocket 服务、连接所有 Channel、处理客户端请求 | `src/gateway/`                                                                                                                      |
-| **Router**     | 入站消息路由、会话解析、出站派发                           | `src/routing/`（如 `resolve-route.ts`，`session-key.ts`）                                                                           |
-| **Channels**   | 各渠道接入与收发消息                                       | 内置：`src/telegram/`，`src/discord/`，`src/slack/`，`src/signal/`，`src/imessage/`，`src/web/`（WhatsApp）等；扩展：`extensions/*` |
-| **Agent / Pi** | 对话循环、调用 LLM、执行 tools、session 管理               | `src/agents/`（如 `pi-embedded-runner/`，`auth.ts`，`call.ts`）                                                                     |
-| **Config**     | 配置读写、工作区                                           | `src/config/`                                                                                                                       |
-| **Pairing**    | 用户配对（DM 策略）、设备配对（Node 连接）                 | `src/pairing/`，Gateway 内配对逻辑；文档：`docs/gateway/pairing.md`                                                                 |
-| **Plugin SDK** | 插件/扩展开发接口                                          | `src/plugin-sdk/`                                                                                                                   |
-| **Providers**  | 对接各 LLM 服务（OpenAI、Anthropic 等）                    | `src/providers/`，Agent 侧通过 Pi/Model 使用                                                                                        |
+| 模块           | 职责                                                       | 主要代码路径                                                                                                                                                                               |
+| -------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **CLI 入口**   | 解析参数、调用子命令                                       | `src/entry.ts`，`src/cli/program.ts`                                                                                                                                                       |
+| **Gateway**    | 常驻进程、WebSocket 服务、连接所有 Channel、处理客户端请求 | `src/gateway/`                                                                                                                                                                             |
+| **Router**     | 入站消息路由、会话解析、出站派发                           | `src/routing/`（如 `resolve-route.ts`，`session-key.ts`）                                                                                                                                  |
+| **Channels**   | 各渠道接入与收发消息                                       | 实现主要在 `extensions/<channel>/`（随包 bundled：如 `telegram`、`discord`、`slack`、`whatsapp`、`signal`、`imessage`）；与 `src/channels/` 的注册/加载配合；第三方频道也在 `extensions/*` |
+| **Agent / Pi** | 对话循环、调用 LLM、执行 tools、session 管理               | `src/agents/`（如 `pi-embedded-runner/`，`auth.ts`，`call.ts`）                                                                                                                            |
+| **Config**     | 配置读写、工作区                                           | `src/config/`                                                                                                                                                                              |
+| **Pairing**    | 用户配对（DM 策略）、设备配对（Node 连接）                 | `src/pairing/`，Gateway 内配对逻辑；文档：`docs/gateway/pairing.md`                                                                                                                        |
+| **Plugin SDK** | 插件/扩展开发接口                                          | `src/plugin-sdk/`                                                                                                                                                                          |
+| **Providers**  | 对接各 LLM 服务（OpenAI、Anthropic 等）                    | `src/providers/`，Agent 侧通过 Pi/Model 使用                                                                                                                                               |
 
 ## 客户端与 Gateway 的关系
 
@@ -84,7 +84,7 @@ flowchart TB
 | 路由与 session 解析         | `src/routing/resolve-route.ts`，`src/routing/session-key.ts` |
 | Agent 运行入口（嵌入式 Pi） | `src/agents/pi-embedded-runner/`                             |
 | 配置                        | `src/config/`                                                |
-| 内置 Channel 示例           | `src/telegram/`，`src/discord/`                              |
+| 随包 Channel 示例           | `extensions/telegram/src/`，`extensions/discord/src/`        |
 | 插件开发                    | `src/plugin-sdk/`                                            |
 
 官方架构说明见 [Gateway Architecture](https://docs.openclaw.ai/gateway/index)（对应仓库 `docs/gateway/`）。

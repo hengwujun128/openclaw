@@ -54,9 +54,9 @@
 
 ## 项目在仓库中的大致分布
 
-- **核心逻辑**：`src/`（CLI 在 `src/cli/`，命令在 `src/commands/`，Gateway 在 `src/gateway/`，路由在 `src/routing/`，Agent 在 `src/agents/`）。
-- **内置 Channel**：`src/telegram/`、`src/discord/`、`src/slack/`、`src/signal/`、`src/imessage/`、`src/web/`（WhatsApp）等。
-- **扩展 Channel**：`extensions/` 下各子目录（如 `extensions/telegram`、`extensions/matrix`）。
+- **核心逻辑**：`src/`（CLI 在 `src/cli/`，命令在 `src/commands/`，Gateway 在 `src/gateway/`，路由在 `src/routing/`，Agent 在 `src/agents/`）；Channel 的加载、配对 glue 多在 `src/channels/`。
+- **随包 Channel 实现（bundled extensions）**：主流频道代码在 `extensions/` 下，例如 `extensions/telegram`、`extensions/discord`、`extensions/slack`、`extensions/whatsapp`（WhatsApp）、`extensions/signal`、`extensions/imessage` 等，由 Gateway 作为内置插件加载，并不等于第三方“可选插件”。
+- **其他扩展 Channel**：同一 `extensions/` 机制下的第三方或可选频道（如 `extensions/matrix`）见各扩展目录与 `docs/channels/`。
 - **配置与数据**：默认在 `~/.openclaw/`（配置、凭证、会话等）。
 - **官方文档**：`docs/`，在线版：https://docs.openclaw.ai
 

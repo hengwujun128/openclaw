@@ -33,6 +33,7 @@
 
 ## 文档与注意点
 
+- **Channel 代码路径**：主流频道（Telegram、Discord、Slack、WhatsApp、Signal、iMessage 等）的实现位于 `extensions/<name>/`，由 Gateway 以随包 bundled 插件加载；统一入站派发仍在 `src/auto-reply/dispatch.ts`（`dispatchInboundMessage`）。上游已移除 `src/` 下的 legacy channel shim，读代码请以 `extensions/*` 为准。
 - **方案与注意点**：Git 工作流的注意点（如不向 upstream 推送、rebase 后 force-with-lease）在 [01-git-workflow.md](01-git-workflow.md)；术语与概念在 [02-what-is-openclaw.md](02-what-is-openclaw.md)。
 - **使用场景**：各文档末尾有「使用场景」或「延伸阅读」；上手场景集中在 [05-hands-on.md](05-hands-on.md)。
 - **官方文档**：本目录会引用 `<https://docs.openclaw.ai>` 的链接；仓库内官方说明在 `docs/`。

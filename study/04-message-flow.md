@@ -39,8 +39,8 @@ sequenceDiagram
 
 **典型入口：**
 
-- Discord：`src/discord/monitor/message-handler.process.ts` 等，在收到 Discord 消息后组好 context，调用 `dispatchInboundMessage`。
-- Slack：`src/slack/monitor/message-handler/dispatch.ts` 中调用 `dispatchInboundMessage`。
+- Discord：`extensions/discord/src/monitor/message-handler.process.ts` 等，在收到 Discord 消息后组好 context，调用 `dispatchInboundMessage`。
+- Slack：`extensions/slack/src/monitor/message-handler/dispatch.ts` 中调用 `dispatchInboundMessage`。
 - 其他 Channel：在各自 monitor/handler 里组 context 后同样调用 `dispatchInboundMessage`。
 
 ### 2. 统一入站派发：dispatchInboundMessage
@@ -62,7 +62,7 @@ sequenceDiagram
 
 ### 4. 获取回复（执行 Agent）：getReplyFromConfig
 
-**文件：** `src/auto-reply/reply.js`（或对应 TypeScript 实现）与相关 reply 模块
+**文件：** `src/auto-reply/reply/get-reply.ts`、`dispatch-from-config.ts` 等与 reply 相关的模块
 
 - 这里真正发起 **Agent 调用**：构造 prompt、调用 Pi/LLM、执行 tools、流式或非流式拿到回复。
 - Agent 侧核心在 `src/agents/`，例如嵌入式 Pi 在 `src/agents/pi-embedded-runner/`。
@@ -95,7 +95,7 @@ sequenceDiagram
 
 | 阶段           | 说明                       | 主要代码位置                                            |
 | -------------- | -------------------------- | ------------------------------------------------------- |
-| Channel 收消息 | 平台 API → 内部 MsgContext | 各 `src/*/monitor/` 或 handler                          |
+| Channel 收消息 | 平台 API → 内部 MsgContext | 各 `extensions/<channel>/src/**` 的 monitor/handler     |
 | 入站派发       | 统一入口                   | `src/auto-reply/dispatch.ts` → `dispatchInboundMessage` |
 | 按配置派发     | 选 Agent、session          | `src/auto-reply/reply/dispatch-from-config.ts`          |
 | 路由/会话      | agentId、sessionKey        | `src/routing/resolve-route.ts`，`session-key.ts`        |
